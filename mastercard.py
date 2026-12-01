@@ -1,7 +1,8 @@
 
 import json
 import logging
-from datetime import date, datetime, timezone
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 from curl_cffi import requests
@@ -14,7 +15,7 @@ URL = (
 )
 
 params = {
-    "exchange_date": date.today().isoformat(),
+    "exchange_date": datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")).date().isoformat(),
     "transaction_currency": "VND",
     "cardholder_billing_currency": "USD",
     "bank_fee": "0",
