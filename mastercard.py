@@ -36,7 +36,13 @@ response = requests.get(
     timeout=30,
 )
 
-response.raise_for_status()
+if response.status_code != 200:
+    print("HTTP status:", response.status_code)
+    print("Response headers:", dict(response.headers))
+    print("Response body:", response.text)
+    print("Request URL:", response.url)
+
+    raise RuntimeError("Mastercard API request failed")
 
 data = response.json()["data"]
 
